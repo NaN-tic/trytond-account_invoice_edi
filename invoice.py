@@ -237,6 +237,19 @@ class InvoiceEdiReference(ModelSQL, ModelView):
         if res != []:
             self.origin = res[0]
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.value:
+            parts.append(self.value)
+        if self.type_:
+            field = type(self).type_
+            parts.append(field.translated().__get__(self, type(self)))
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        return [('value', *clause[1:])]
+
 
 class InvoiceEdiMaturityDates(ModelSQL, ModelView):
     'Edi Maturity Dates'
@@ -248,6 +261,14 @@ class InvoiceEdiMaturityDates(ModelSQL, ModelView):
     amount = fields.Numeric('Amount', digits=(16, 2))
     invoice_edi = fields.Many2One('invoice.edi', 'Edi Invoice',
         ondelete='CASCADE')
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.maturity_date is not None:
+            parts.append(str(self.maturity_date))
+        if self.amount is not None:
+            parts.append(str(self.amount))
+        return ' — '.join(parts) or super().get_rec_name(name)
 
 
 class InvoiceEdiDiscount(ModelSQL, ModelView):
@@ -267,6 +288,15 @@ class InvoiceEdiDiscount(ModelSQL, ModelView):
         ondelete='CASCADE')
     invoice_edi_line = fields.Many2One('invoice.edi.line',
         'Edi Invoice Line', ondelete='CASCADE')
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.amount is not None:
+            parts.append(str(self.amount))
+        if self.type_:
+            field = type(self).type_
+            parts.append(field.translated().__get__(self, type(self)))
+        return ' — '.join(parts) or super().get_rec_name(name)
 
 
 class InvoiceEdi(ModelSQL, ModelView):
@@ -742,6 +772,22 @@ class InvoiceEdi(ModelSQL, ModelView):
         # invoice files attachment
         cls.edi_invoice_attach(to_save)
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.number:
+            parts.append(self.number)
+        if self.currency:
+            parts.append(self.currency.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('number', *clause[1:]),
+            ('currency.rec_name', *clause[1:]),
+            ]
+
 
 class InvoiceEdiLineQty(ModelSQL, ModelView):
     'Invoice Edi Line Qty'
@@ -756,6 +802,15 @@ class InvoiceEdiLineQty(ModelSQL, ModelView):
     def search_uom(self):
         # TODO: Not implemented, now use product uom.
         pass
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.quantity is not None:
+            parts.append(str(self.quantity))
+        if self.type_:
+            field = type(self).type_
+            parts.append(field.translated().__get__(self, type(self)))
+        return ' — '.join(parts) or super().get_rec_name(name)
 
 
 class InvoiceEdiTax(ModelSQL, ModelView):
@@ -780,6 +835,15 @@ class InvoiceEdiTax(ModelSQL, ModelView):
     def search_tax(self):
         # TODO: Not implementd, now use product tax
         pass
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.type_:
+            field = type(self).type_
+            parts.append(field.translated().__get__(self, type(self)))
+        if self.percent is not None:
+            parts.append(str(self.percent))
+        return ' — '.join(parts) or super().get_rec_name(name)
 
 
 class InvoiceEdiLine(ModelSQL, ModelView):
@@ -1032,6 +1096,22 @@ class InvoiceEdiLine(ModelSQL, ModelView):
         if not getattr(self, 'discounts', False):
             self.discounts = []
         self.discounts += (discount,)
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.code:
+            parts.append(self.code)
+        if self.description:
+            parts.append(self.description)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('code', *clause[1:]),
+            ('description', *clause[1:]),
+            ]
 
 
 class Invoice(metaclass=PoolMeta):
