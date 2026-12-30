@@ -1034,3 +1034,55 @@ msgstr "Terceros"
 msgctxt "view:invoice.edi:"
 msgid "Search Related"
 msgstr "Buscar relacionados"
+
+msgctxt "field:account.invoice.line,is_edi:"
+msgid "Is EDI"
+msgstr "Es EDI"
+
+msgctxt "model:invoice.edi,string:"
+msgid "Invoice Edi"
+msgstr "Cabecera factura EDI"
+
+msgctxt "model:invoice.edi.configuration,string:"
+msgid "Invoice Edi Configuration"
+msgstr "Configuración facturas EDI"
+
+msgctxt "model:invoice.edi.configuration-product.discount,string:"
+msgid "Invoice Edi Configuration - Product Discount"
+msgstr "Configuración EDI de facturas - Producto de descuento"
+
+msgctxt "model:invoice.edi.configuration-product.no_edi,string:"
+msgid "Invoice Edi Configuration - Product No Edi"
+msgstr "Configuración EDI de facturas - Producto No EDI"
+
+msgctxt "model:invoice.edi.discount,string:"
+msgid "Invoice Edi Discount"
+msgstr "Descuento EDI"
+
+msgctxt "model:invoice.edi.line,string:"
+msgid "Invoice Edi Line"
+msgstr "Línea de factura EDI"
+
+msgctxt "model:invoice.edi.line.quantity,string:"
+msgid "Invoice Edi Line Quantity"
+msgstr "Cantidad de la línea de factura EDI"
+
+msgctxt "model:invoice.edi.maturity_date,string:"
+msgid "Invoice Edi Maturity Date"
+msgstr "Fechas de vencimiento EDI"
+
+msgctxt "model:invoice.edi.reference,string:"
+msgid "Invoice Edi Reference"
+msgstr "Referencia de la factura"
+
+msgctxt "model:invoice.edi.supplier,string:"
+msgid "Invoice Edi Supplier"
+msgstr "Proveedor edi"
+
+msgctxt "model:invoice.edi.tax,string:"
+msgid "Invoice Edi Tax"
+msgstr "Cantidad de la línea EDI"
+
+msgctxt "view:invoice.edi.configuration:"
+msgid "EDI Output Products"
+msgstr "Productos de salida EDI"
